@@ -1,37 +1,47 @@
 <!DOCTYPE html>
 <html lang="ja">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>生徒画面</title>
-        <link rel="stylesheet" href="student.css">
-    </head>
-    <body>
-        <div class="chat-container">
-            <!-- チャットログ表示エリア -->
-            <div class="chat-messages" id="chatMessages">
-                <div class="message ai">
-                    <div class="avatar">A</div>
-                    <div class="bubble">
-                        わからない問題が出たんだね！<br>
-                        まずは問題の写真を撮るか、画像を選んで送ってね。
-                        <div class="chip-group">
-                            <button type="button" class="chip-btn" onclick="triggerPhotoSelect()">📷 写真を撮る</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- 下部入力バー -->
-             <form class="chat-input-bar" id="chatForm">
-                <input type="file" id="imageInput" accept="image/*" capture="environment" />
-                <button type="button" class="photo-btn" onclick="triggerPhotoSelect()" title="写真を送る">📷</button>
-                <input type="text" id="textInput" class="text-input" placeholder="どこで止まっているか一言入力..." autocomplete="off"/>
-                <button type="submit" class="send-btn">送信</button>
-            </form>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学習サポートチャット（生徒用）</title>
+  <link rel="stylesheet" href="student.css" />
+</head>
+<body>
+
+  <div class="chat-container">
+    <!-- チャットログ表示エリア -->
+    <div class="chat-messages" id="chatMessages">
+      <div class="message ai">
+        <div class="avatar">AI</div>
+        <div class="bubble">
+          わからない問題が出たんだね！<br>
+          その場で問題の写真を撮って送ってね。
+          <div class="chip-group">
+            <button type="button" class="chip-btn" onclick="triggerCameraCapture()">
+              📸 その場で写真を撮る
+            </button>
+          </div>
         </div>
+      </div>
+    </div>
 
+    <!-- 下部入力バー -->
+    <form class="chat-input-bar" id="chatForm">
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" />
+      <button type="button" class="photo-btn" onclick="triggerCameraCapture()" title="その場で写真を撮る">
+        📸
+      </button>
+      <input
+        type="text"
+        id="textInput"
+        class="text-input"
+        placeholder="どこで止まっているか一言入力..."
+        autocomplete="off"
+      />
+      <button type="submit" class="send-btn">送信</button>
+    </form>
+  </div>
 
-        <script src="student.js"></script>
-    </body>
-    
+  <script src="student.js"></script>
+</body>
 </html>
